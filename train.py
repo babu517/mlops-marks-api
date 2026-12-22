@@ -1,26 +1,14 @@
-import joblib
-from fastapi import FastAPI
-from pydantic import BaseModel
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+import pickle
 
-model = joblib.load("model.pkl")
+iris = load_iris()
+X, y = iris.data, iris.target
 
-app = FastAPI()
+model = RandomForestClassifier(n_estimators=10, random_state=42)
+model.fit(X, y)
 
-class Input(BaseModel):
-    marks: int
+with open("model.pkl", "wb") as f:
+    pickle.dump(model, f)
 
-@app.get("/")
-def home():
-    return {"message": "Model API is running"}
-
-def get_result(marks: int):
-    result = model.predict([[marks]])
-    return {"marks": marks, "pass": int(result[0])}
-
-@app.post("/predict")
-def predict(data: Input):
-    return get_result(data.marks)
-
-@app.get("/predict")
-def predict_get(marks: int):
-    return get_result(marks)
+print("Model trained and saved!")
