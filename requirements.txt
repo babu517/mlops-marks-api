@@ -1,3 +1,4 @@
-flask
+﻿flask
 scikit-learn
 numpy
+gunicorn
