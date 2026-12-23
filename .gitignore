@@ -5,3 +5,5 @@
 *.tfstate.backup
 .venv/
 venv/
+mlruns/
+mlflow.db
